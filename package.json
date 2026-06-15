@@ -4,11 +4,13 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-	"watch:css": "postcss src/css/style.css -o src/css/style.min.css --watch",
+    "watch:css": "postcss src/css/style.css -o src/css/style.min.css --watch",
     "dev": "npm run watch:css & npx eleventy --serve",
     "build:css": "postcss src/css/style.css -o src/css/style.min.css",
-	"build:js": "terser src/js/main.js -o src/js/main.min.js --compress --mangle",
-	"build": "npm run build:css && npm run build:js && npx eleventy"
+    "build:js": "terser src/js/main.js -o src/js/main.min.js --compress --mangle",
+    "build": "npm run build:css && npm run build:js && npx eleventy",
+    "deploy": "npm run build && wrangler deploy",
+    "preview": "npm run build && wrangler dev"
   },
   "author": "",
   "license": "ISC",
@@ -21,7 +23,8 @@
     "html-minifier-terser": "^7.2.0",
     "postcss": "^8.5.6",
     "postcss-cli": "^11.0.1",
-    "terser": "^5.44.0"
+    "terser": "^5.44.0",
+    "wrangler": "^4.100.0"
   },
   "dependencies": {
     "markdown-it": "^14.1.0"
